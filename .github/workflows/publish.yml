@@ -1,0 +1,47 @@
+# Publishes the package to npm with a provenance statement when a version tag is pushed.
+# n8n only verifies community nodes published this way (since 2026-05-01).
+# This file belongs in the root of the node's own GitHub repository.
+#
+# One-time setup on npmjs.com: package settings → Trusted Publishers → GitHub Actions, with the
+# repository owner, the repository name and the workflow name publish.yml.
+
+name: Publish
+
+on:
+  push:
+    tags:
+      - '*.*.*'
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: 'npm'
+
+      - name: Install dependencies
+        # No install scripts from dependencies in the job that can publish.
+        run: npm ci --ignore-scripts
+
+      - name: Test
+        # The tests of the node itself run against the built files and are skipped without them.
+        run: npm run build && npm test
+
+      - name: Release
+        # Lint and build run as part of the release. With Trusted Publishing, NPM_TOKEN stays unset.
+        run: |
+          [ -z "$NPM_TOKEN" ] || npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+          npm run release
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

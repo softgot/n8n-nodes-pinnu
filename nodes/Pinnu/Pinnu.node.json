@@ -1,0 +1,12 @@
+{
+	"node": "n8n-nodes-pinnu.pinnu",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Productivity"],
+	"resources": {
+		"credentialDocumentation": [
+			{ "url": "https://github.com/softgot/n8n-nodes-pinnu#credentials" }
+		],
+		"primaryDocumentation": [{ "url": "https://github.com/softgot/n8n-nodes-pinnu#operations" }]
+	}
+}

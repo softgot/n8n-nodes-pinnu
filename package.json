@@ -1,0 +1,54 @@
+{
+  "name": "n8n-nodes-pinnu",
+  "version": "0.1.0",
+  "description": "n8n community node for Pinnu: create, search and read notes, and add to notes and checklists.",
+  "license": "MIT",
+  "homepage": "https://pinnu.app",
+  "keywords": [
+    "n8n-community-node-package",
+    "pinnu",
+    "notes",
+    "checklist"
+  ],
+  "author": {
+    "name": "Point Mörling",
+    "email": "contact@pinnu.app"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/softgot/n8n-nodes-pinnu.git"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"test/*.test.mjs\""
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/PinnuOAuth2Api.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Pinnu/Pinnu.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^1.5.4",
+    "eslint": "^9.39.0",
+    "n8n-workflow": "^3.5.2",
+    "prettier": "^3.10.2",
+    "release-it": "^21.2.0",
+    "typescript": "~6.0.3"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
