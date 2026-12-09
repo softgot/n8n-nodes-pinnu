@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-pinnu",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "n8n community node for Pinnu: create, search and read notes, and add to notes and checklists.",
   "license": "MIT",
   "homepage": "https://pinnu.app",

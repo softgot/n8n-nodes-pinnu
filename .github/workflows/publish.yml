@@ -1,9 +1,10 @@
-# Publishes the package to npm with a provenance statement when a version tag is pushed.
-# n8n only verifies community nodes published this way (since 2026-05-01).
+# Stages the package on npm with a provenance statement when a version tag is pushed.
+# n8n only verifies community nodes published from GitHub Actions with provenance (since 2026-05-01).
 # This file belongs in the root of the node's own GitHub repository.
 #
-# One-time setup on npmjs.com: package settings → Trusted Publishers → GitHub Actions, with the
-# repository owner, the repository name and the workflow name publish.yml.
+# Set up on npmjs.com (2026-12-09): package settings → Trusted Publisher → GitHub Actions,
+# softgot/n8n-nodes-pinnu, publish.yml, with only "npm stage publish" allowed.
+# After a run: npmjs.com → Staged Packages → approve the version.
 
 name: Publish
 
@@ -38,10 +39,18 @@ jobs:
         # The tests of the node itself run against the built files and are skipped without them.
         run: npm run build && npm test
 
-      - name: Release
-        # Lint and build run as part of the release. With Trusted Publishing, NPM_TOKEN stays unset.
+      - name: Update npm
+        # Staged publishing needs npm 11.15 or later.
+        run: npm install -g npm@^11.15.0
+
+      - name: Stage the release
+        # No token: npm trusts this workflow (OpenID Connect). The version becomes public only
+        # after a maintainer approves it on npmjs.com with two-factor authentication.
         run: |
-          [ -z "$NPM_TOKEN" ] || npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
-          npm run release
+          npm run lint
+          npm run build
+          npm stage publish
         env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # The package refuses to be published without it (prepublishOnly).
+          RELEASE_MODE: 'true'
+          NPM_CONFIG_PROVENANCE: 'true'
